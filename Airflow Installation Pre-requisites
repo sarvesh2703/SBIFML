@@ -1,0 +1,50 @@
+Setup Guide: Apache Airflow (v2.9.3) & DBT on Linux
+Prerequisites
+Python 3.9 or higher installed
+sudo access
+Internet connectivity
+STEP 1 — Create Virtual Environment
+python3 -m venv /opt/airflow-venv
+source /opt/airflow-venv/bin/activate
+STEP 2 — Upgrade pip & Base Packages
+pip install --upgrade pip
+pip install wheel setuptools virtualenv
+STEP 3 — Install Apache Airflow (v2.9.3)
+Use the official constraints file for compatibility:
+sudo /opt/airflow-venv/bin/pip install --ignore-installed requests
+sudo /opt/airflow-venv/bin/pip install "apache-airflow==2.9.3" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.9.3/constraints-3.9.txt"
+Verify Installation:
+/opt/airflow-venv/bin/airflow version
+Expected output: 2.9.3
+STEP 4 — Install Airflow Provider Packages
+sudo /opt/airflow-venv/bin/pip install apache-airflow-providers-google apache-airflow-providers-apache-spark apache-airflow-providers-postgres apache-airflow-providers-amazon apache-airflow-providers-apache-hive apache-airflow-providers-apache-hdfs apache-airflow-providers-http apache-airflow-providers-common-sql
+STEP 5 — Initialize Airflow Database
+/opt/airflow-venv/bin/airflow db init
+STEP 6 — Start Airflow Services
+Webserver:
+/opt/airflow-venv/bin/airflow webserver --port 8080
+Run in background:
+/opt/airflow-venv/bin/airflow webserver --port 8080 -D
+Scheduler:
+/opt/airflow-venv/bin/airflow scheduler
+STEP 7 — Update PATH
+Add to ~/.bashrc:
+export PATH=/usr/local/bin:$PATH
+source ~/.bashrc
+STEP 8 — Install DBT
+pip install dbt-core
+pip install dbt-spark
+Verify DBT Installation:
+dbt --version
+Expected output:
+Core: 1.10.15
+Plugins:
+spark: 1.9.3
+Summary
+Airflow Version: 2.9.3
+DBT Version: 1.10.15
+Providers installed: Google, Spark, Postgres, Amazon, Hive, HDFS, HTTP, Common-SQL
+Notes
+Use sudo for system-level installations when required.
+Ensure Python version compatibility with Airflow constraints.
+For production, configure Airflow with a proper backend database and executor.
